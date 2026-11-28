@@ -1,8 +1,8 @@
 {
-  "stage": "in_progress",
+  "stage": "cache_complete",
   "input_schema": "ames-v2-literal-none",
   "source_csv_sha256": "1e18addf81e5e4d347cc17ee6075bbe4a42b7fa26b9e5b063e8f692a5f929d41",
-  "payload_sha256": "db03a9f79f326be17c5145ed4806fb1811b729181c23706f5d6ec40bffc34339",
+  "payload_sha256": "cd795cc567d8bcadd2d608241551aa1b39b6170d6002e88186594f4c08807c92",
   "search_splits": [
     "r0f0",
     "r0f1",
@@ -18,24 +18,82 @@
     "final"
   ],
   "complete_trials": 960,
-  "fixed_candidate_cache_entries": 28,
-  "tabpfn_completed": 1,
+  "fixed_candidate_cache_entries": 96,
+  "tabpfn_completed": 48,
   "tabpfn_total": 48,
   "tabpfn_by_split": {
-    "r0f0": [],
-    "r0f1": [],
-    "r0f2": [
-      "inner-0"
+    "r0f0": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
     ],
-    "r0f3": [],
-    "r0f4": [],
-    "r1f0": [],
-    "r1f1": [],
-    "r1f2": [],
-    "r1f3": [],
-    "r1f4": [],
-    "temporal": [],
-    "final": []
+    "r0f1": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "r0f2": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "r0f3": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "r0f4": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "r1f0": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "r1f1": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "r1f2": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "r1f3": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "r1f4": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "temporal": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ],
+    "final": [
+      "inner-0",
+      "inner-1",
+      "inner-2",
+      "evaluation"
+    ]
   },
   "tabpfn_plan": {
     "r0f0": [

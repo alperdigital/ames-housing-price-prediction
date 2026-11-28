@@ -79,7 +79,8 @@ def save(work, destination):
                 state['foundation'][digest] = {'prices': prices.tolist(), 'dtype': str(prices.dtype), 'profile': profile}
                 completed[name].append(f'inner-{i}' if i < 3 else 'evaluation')
     payload = gzip.compress(json.dumps(state, allow_nan=False).encode(), mtime=0)
-    manifest = dict(stage='in_progress', input_schema=INPUT_SCHEMA, source_csv_sha256=DATA_SHA,
+    stage = 'cache_complete' if len(search_splits) == 12 and len(state['foundation']) == 48 else 'in_progress'
+    manifest = dict(stage=stage, input_schema=INPUT_SCHEMA, source_csv_sha256=DATA_SHA,
                     payload_sha256=hashlib.sha256(payload).hexdigest(), search_splits=search_splits,
                     complete_trials=len(search_splits)*80, fixed_candidate_cache_entries=len(state['recipes']),
                     tabpfn_completed=len(state['foundation']), tabpfn_total=48, tabpfn_by_split=completed,

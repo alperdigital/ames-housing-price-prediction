@@ -62,7 +62,7 @@ curl --fail --location --output "$TABPFN_MODEL_CACHE_DIR/tabpfn-v2-regressor.ckp
 .venv-ames/bin/python ames-v3/checkpoint/finish_receipts.py --work .ames-v3-work --out .ames-v3-work/out
 ```
 
-28 Kasım 2026 Linux x86_64 koşusunda 960 Optuna denemesinin tamamı tekrar üretildi. Bu ortam için [ayrı veri checkpoint'i](ames-v3/checkpoint/linux/manifest.json) tutuluyor. Özgün Mac kaydı korunmuştur. Yeni ortamda kayıt eşleşirse aşağıdaki komutla hesaplamayı tekrar etmeden geri yükleyebilirsiniz:
+28 Kasım 2026 Linux x86_64 koşusunda 960 Optuna denemesinin tamamı tekrar üretildi. Bu ortam için [tamamlanmış ayrı veri checkpoint'i](ames-v3/checkpoint/linux/manifest.json) tutuluyor (960 deneme, 96 aday kaydı, 48 TabPFN grubu). Özgün Mac kaydı korunmuştur. Yeni ortamda kayıt eşleşirse aşağıdaki komutla hesaplamayı tekrar etmeden geri yükleyebilirsiniz:
 
 ```sh
 .venv-ames/bin/python ames-v3/checkpoint/restore.py --work .ames-v3-work --checkpoint ames-v3/checkpoint/linux

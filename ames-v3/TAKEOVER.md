@@ -43,3 +43,5 @@ Linux koşusunda 12/12 arama (960/960 deneme) tamamlandı. `checkpoint/linux/` a
 ## Nihai yerel doğrulama (28 Kasım 2026)
 
 960/960 deneme, 48/48 TabPFN çalışma grubu, 12/12 bölüm, 2.336 dış tahmin, 136 zamansal ve 292 tarihsel satış doğrulandı. TabPFNv2 nihai adaydır; ortak holdout RMSLE 0,1183383, MAE 12.906,07 USD, R² 0,9380628. Önceden kaydedilen terfi kuralı karşılandı (dış RMSLE %17,57 azaldı, MAE %18,80 azaldı). V1 temel 4/4, V2 11/11, V3 39/39 ve iki görünümde 292/292 tarayıcı sözleşmesi başarılı. KAN arşiv modeli doğrulanmadı. README üreticisi, ayarlanmayan dummy ailesinin boş Optuna geçmişini kabul edecek şekilde düzeltildi; dört aranan ailenin 20 deneme kontrolü korundu. Portföy bağlantıları güncel depo adını kullanıyor.
+
+Yayın öncesi Linux checkpoint'i tamamlanan 960 deneme, 96 aday ve 48 TabPFN grubuyla güncellendi; arşiv bütünlüğü ve geri yükleme regresyon testleri başarılı.
