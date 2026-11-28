@@ -1,5 +1,7 @@
 # Ames Housing V3 · Devam kaydı
 
+> **28 Kasım 2026 — Tamamlandı:** Linux koşusunda 960/960 Optuna denemesi, 48/48 TabPFN grubu ve 12/12 değerlendirme doğrulandı. Güncel sayısal sonuçlar [V3 raporunda](ames-v3/README.md). Aşağıdaki 27 Kasım duraklama kaydı tarihsel referanstır; yeniden eğitim gerekli değildir.
+
 27 Kasım 2026, Türkiye saati. Kullanıcının isteği üzerine eğitimler durduruldu. **Buradan devam etmek için önce bu dosyayı okuyun.** Amaç, üç düzeltilmiş sürümü aynı 292 evde RMSLE, MAE ve R² ile karşılaştırmak, Türkçe proje anlatımını güncellemek ve yalnızca `v3` dalına yayımlamak.
 
 ## Nerede kaldık?

@@ -2,7 +2,7 @@
 
 On 1,168 development homes, each predicted twice outside training, V3 achieved **{outer_v3_rmsle:.5f} RMSLE** and **{outer_v3_mae} MAE**. The nested V2 comparator achieved **{outer_v2_rmsle:.5f}** and **{outer_v2_mae}**. The signed relative RMSLE reduction was **{outer_gain:.2f}%** (conditional 95% interval {rmsle_ci_low:.2f}% to {rmsle_ci_high:.2f}%). MAE changed by **{mae_change:+.2f}%** (interval {mae_ci_low:.2f}% to {mae_ci_high:.2f}%). V3 **{promotion}** the predeclared promotion conditions.
 
-The [release comparison](../README.md#v1-v2-ve-v3-aynı-292-evde) uses the corrected five-fold V2 on 292 sales. The comparator in this technical report is independently tuned on three inner folds within each training split. [Portfolio](https://alperdigital.github.io/ML/) · [Project methods and decisions in Turkish](https://alperdigital.github.io/ML/proje-detaylari.html)
+The [release comparison](../README.md#v1-v2-ve-v3-aynı-292-evde) uses the corrected five-fold V2 on 292 sales. The comparator in this technical report is independently tuned on three inner folds within each training split. [Portfolio](https://duayenalper.github.io/ames-housing-price-prediction/) · [Project methods and decisions in Turkish](https://duayenalper.github.io/ames-housing-price-prediction/proje-detaylari.html)
 
 ## Paired results
 
@@ -36,7 +36,7 @@ The 2006–2010 data consist of 1,460 labeled Ames sales. Seed 42 reserves the h
 
 The weighted blend is scored by a two-way split within each original inner validation fold. Both halves receive base predictions from fits that saw neither half. Weights learned on one half score the other. After selection, deployment weights use all inner out-of-fold member predictions. A single model is preferred within 0.0005 absolute RMSLE of the best blend. Promotion requires at least 2% pooled outer RMSLE gain and below 1% relative MAE increase. A conditional interval resamples the 1,168 properties 5,000 times with both repeats together. The release comparison separately resamples 292 properties 20,000 times.
 
-This retrospective revision preserved `MasVnrType=None` (864 sales) separately from eight unknowns, across CSV readers and the foundation-model worker. It reserved an unseen-category code for V1, removed V1's ID input, and required paired finite price vectors for scoring. All twelve corrected split audits are included in the report. {foundation_en} The ordered source split and the predeclared thresholds are retained. The historical 292 have already appeared in prior evaluations. [Protocol and revision history](protocol.md) · [Previous report](https://github.com/alperdigital/ML/blob/ad18630fc5a074538049aa80a4d19203d7d0d211/ames-v3/README.md)
+This retrospective revision preserved `MasVnrType=None` (864 sales) separately from eight unknowns, across CSV readers and the foundation-model worker. It reserved an unseen-category code for V1, removed V1's ID input, and required paired finite price vectors for scoring. All twelve corrected split audits are included in the report. {foundation_en} The ordered source split and the predeclared thresholds are retained. The historical 292 have already appeared in prior evaluations. [Protocol and revision history](protocol.md) · [Previous report](https://github.com/duayenalper/ames-housing-price-prediction/blob/ad18630fc5a074538049aa80a4d19203d7d0d211/ames-v3/README.md)
 
 The observed predictors include sale condition, month and reported remodeling dates. House 524, for example, records a 2008 remodel against a partial sale in 2007. The study benchmarks the recorded sale-time information. Using it for prospective appraisal requires an as-of feature policy and validation on later sales.
 
@@ -46,17 +46,17 @@ TabPFNv2 predicts log1p sale price using homes with known prices as context. The
 
 ## Reproduce from the repository root
 
-The benchmark used macOS on an eight-core Apple Silicon machine with 8 GiB RAM, a Python 3.9.6 environment for the comparison, and Python 3.12.14 for the TabPFN worker. Install a compatible OpenMP runtime for XGBoost and LightGBM on macOS. Point the two interpreters at separate environments.
+The corrected V3 run used Linux x86_64, four effective CPU cores, 16 GiB RAM and Python 3.12.14 in separate benchmark and TabPFN environments. The earlier V1/V2 reference ran on macOS; its frozen holdout predictions were independently verified on Linux. See the runtime record above.
 
 ~~~sh
-python3.9 -m venv .venv-ames
+python3.12 -m venv .venv-ames
 .venv-ames/bin/python -m pip install -r ames-v3/requirements.txt
 python3.12 -m venv .venv-pfn
 .venv-pfn/bin/python -m pip install -r ames-v3/requirements-tabpfn.txt
 export AMES_TABPFN_PYTHON="$PWD/.venv-pfn/bin/python"
 export TABPFN_MODEL_CACHE_DIR="$PWD/.ames-v3-work/weights"
 export AMES_TABPFN_PRED_CACHE="$PWD/.ames-v3-work/foundation-cache"
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 AMES_TABPFN_THREADS=3
 mkdir -p "$TABPFN_MODEL_CACHE_DIR"
 curl --fail --location --output "$TABPFN_MODEL_CACHE_DIR/tabpfn-v2-regressor.ckpt" \
   "https://huggingface.co/Prior-Labs/TabPFN-v2-reg/resolve/02a44705ff7790b50cded404bc59adb94da456a1/tabpfn-v2-regressor.ckpt"

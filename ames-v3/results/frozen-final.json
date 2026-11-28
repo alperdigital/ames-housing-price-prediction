@@ -1,12 +1,29 @@
 {
+  "input_schema": "ames-v2-literal-none",
+  "foundation": {
+    "available": true,
+    "runtime": [
+      "3.12.14",
+      "x86_64",
+      {
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "skrub": "0.10.1",
+        "tabpfn": "10.2.0",
+        "torch": "2.15.0"
+      }
+    ]
+  },
   "v2": "catboost_engineered",
   "v2_cat": "catboost_engineered",
   "best_new": "tabpfn_v2",
   "recipe": "best_new",
   "weights": [
-    0.03055162997957193,
-    0.12142700356074002,
-    0.8480213664596881
+    0.14529333047120543,
+    0.09935908878190008,
+    0.7553475807468945
   ],
   "member_order": [
     "v1_xgb",
@@ -14,12 +31,12 @@
     "best_new"
   ],
   "inner_rmsle": {
-    "v1_xgb": 0.12876464546895294,
-    "v2_cat": 0.12426878216613967,
-    "best_new": 0.1159637364737029,
-    "v2": 0.12426878216613967,
-    "equal_blend": 0.11852326223862952,
-    "weighted_blend": 0.11621870856896845
+    "v1_xgb": 0.12540035756790813,
+    "v2_cat": 0.12450811208023449,
+    "best_new": 0.11608746991685752,
+    "v2": 0.12450811208023449,
+    "equal_blend": 0.1172368472963307,
+    "weighted_blend": 0.11652906022680572
   },
   "specs": {
     "onehot_plain": {
@@ -88,68 +105,68 @@
     "ridge_engineered": {
       "model": "ridge",
       "params": {
-        "alpha": 30.337134645398095
+        "alpha": 30.337134645398134
       },
       "engineered": true
     },
     "ridge_raw": {
       "model": "ridge",
       "params": {
-        "alpha": 30.337134645398095
+        "alpha": 30.337134645398134
       },
       "engineered": false
     },
     "xgboost_engineered": {
       "model": "xgboost",
       "params": {
-        "n_estimators": 517,
+        "n_estimators": 955,
         "max_depth": 3,
-        "learning_rate": 0.02380136361716465
+        "learning_rate": 0.015390685478564318
       },
       "engineered": true
     },
     "xgboost_raw": {
       "model": "xgboost",
       "params": {
-        "n_estimators": 517,
+        "n_estimators": 955,
         "max_depth": 3,
-        "learning_rate": 0.02380136361716465
+        "learning_rate": 0.015390685478564318
       },
       "engineered": false
     },
     "lightgbm_engineered": {
       "model": "lightgbm",
       "params": {
-        "n_estimators": 996,
+        "n_estimators": 992,
         "max_depth": 3,
-        "learning_rate": 0.011264536175429378
+        "learning_rate": 0.011687163059075635
       },
       "engineered": true
     },
     "lightgbm_raw": {
       "model": "lightgbm",
       "params": {
-        "n_estimators": 996,
+        "n_estimators": 992,
         "max_depth": 3,
-        "learning_rate": 0.011264536175429378
+        "learning_rate": 0.011687163059075635
       },
       "engineered": false
     },
     "catboost_engineered": {
       "model": "catboost",
       "params": {
-        "iterations": 741,
-        "depth": 5,
-        "learning_rate": 0.04633150554370353
+        "iterations": 902,
+        "depth": 6,
+        "learning_rate": 0.06321756434828914
       },
       "engineered": true
     },
     "catboost_raw": {
       "model": "catboost",
       "params": {
-        "iterations": 741,
-        "depth": 5,
-        "learning_rate": 0.04633150554370353
+        "iterations": 902,
+        "depth": 6,
+        "learning_rate": 0.06321756434828914
       },
       "engineered": false
     }
@@ -163,9 +180,9 @@
         "fit_rows": 195,
         "scored_rows": 195,
         "weights": [
-          0.0,
-          5.551115123125783e-17,
-          0.9999999999999999
+          0.056151283997276674,
+          8.673617379884035e-18,
+          0.9438487160027234
         ]
       },
       {
@@ -174,9 +191,9 @@
         "fit_rows": 195,
         "scored_rows": 195,
         "weights": [
-          0.0,
-          0.03358214947323537,
-          0.9664178505267647
+          8.012344526598184e-18,
+          0.1501700023809303,
+          0.8498299976190697
         ]
       },
       {
@@ -185,9 +202,9 @@
         "fit_rows": 194,
         "scored_rows": 195,
         "weights": [
-          0.0,
-          0.5178899341362747,
-          0.4821100658637253
+          0.07996030086413976,
+          0.5490631246801392,
+          0.370976574455721
         ]
       },
       {
@@ -196,9 +213,9 @@
         "fit_rows": 195,
         "scored_rows": 194,
         "weights": [
-          0.06565358659179174,
-          0.0,
-          0.9343464134082083
+          0.11130227251109846,
+          2.0342343261259277e-17,
+          0.8886977274889015
         ]
       },
       {
@@ -207,9 +224,9 @@
         "fit_rows": 194,
         "scored_rows": 195,
         "weights": [
-          0.13500466876552278,
-          0.1621144983281245,
-          0.7028808329063527
+          0.1377956391647647,
+          0.24350035966053332,
+          0.618704001174702
         ]
       },
       {
@@ -218,9 +235,9 @@
         "fit_rows": 195,
         "scored_rows": 194,
         "weights": [
-          0.3181440636609473,
-          0.032891693113881196,
-          0.6489642432251715
+          0.34029612611521587,
+          8.673617379884034e-18,
+          0.6597038738847841
         ]
       }
     ]

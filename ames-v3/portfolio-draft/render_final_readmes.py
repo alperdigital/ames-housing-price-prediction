@@ -39,9 +39,10 @@ def final_inputs():
         raise ValueError("The release and nested reports refer to different sales.")
     for split, audit in audits.items():
         trials = audit["v2_search"]["trials"]
-        if set(trials) != {"ridge", "xgboost", "lightgbm", "catboost"}:
-            raise ValueError(f"{split} is missing a nested V2 family")
-        if any([entry["trial"] for entry in history] != list(range(20)) for history in trials.values()):
+        tuned = {"ridge", "xgboost", "lightgbm", "catboost"}
+        if set(trials) - {"dummy"} != tuned or trials.get("dummy", []):
+            raise ValueError(f"{split} has an invalid nested V2 family inventory")
+        if any([entry["trial"] for entry in trials[family]] != list(range(20)) for family in tuned):
             raise ValueError(f"{split} has an incomplete nested trial history")
     expected = {"outer": (1168, 2336), "temporal": (136, 136), "holdout": (292, 292)}
     for name, counts in expected.items():

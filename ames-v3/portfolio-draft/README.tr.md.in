@@ -1,6 +1,6 @@
 # Ames Housing · Üç sürümde ev fiyatı tahmini
 
-Ames, Iowa'da satılan bir evin fiyatını mevcut konut bilgileriyle ne kadar iyi tahmin edebiliriz? İlk projede eksik alanları doldurup iki ağaç modeli eğittik. İkinci projede modelleri aynı koşullarda karşılaştırdık. Üçüncü projede bir yöntemi tercih etmek için gereken kanıtı ve bu tercihin maliyetini inceledik. [Etkileşimli portföy](https://alperdigital.github.io/ML/) · [Üç projenin adımları, kararları ve örnek satışlar](https://alperdigital.github.io/ML/proje-detaylari.html)
+Ames, Iowa'da satılan bir evin fiyatını mevcut konut bilgileriyle ne kadar iyi tahmin edebiliriz? İlk projede eksik alanları doldurup iki ağaç modeli eğittik. İkinci projede modelleri aynı koşullarda karşılaştırdık. Üçüncü projede bir yöntemi tercih etmek için gereken kanıtı ve bu tercihin maliyetini inceledik. [Etkileşimli portföy](https://duayenalper.github.io/ames-housing-price-prediction/) · [Üç projenin adımları, kararları ve örnek satışlar](https://duayenalper.github.io/ames-housing-price-prediction/proje-detaylari.html)
 
 ## V1, V2 ve V3 aynı 292 evde
 
@@ -23,7 +23,7 @@ RMSLE, çiftlerin logaritmik fiyatları arasındaki sapmayı ölçer. MAE ortala
 ## Sürümlerde hangi kararları aldık?
 
 - **V1 · Keşif.** Aykırı satış kuralını yalnızca eğitim evlerine uyguladık. Geliştirme kümesinde {v1_training_rows} satış kaldı. Yaşı satış ve yapım yıllarından hesapladık, yatak odalarını toplam oda sayısına ikinci kez eklemedik. Beş geliştirme katı XGBoost ve LightGBM arasından {v1_model} seçti. Testte diğer ağaç daha iyi görünse de seçimi koruduk. [V1 sonuçları](ames-v2/v1-v2-comparison.json)
-- **V2 · Mühendislik.** Ridge, XGBoost, LightGBM ve CatBoost için aile başına 20 Optuna denemesi yaptık. Her doğrulama bölümünün doldurma ve kodlama işlemleri kendi eğitim evlerinde öğrenildi. Türetilmiş özellikleri açık ve kapalı denedik. Portföy ve `--version v2` beş katlı seçimi kullanır. V3 araştırmasında üç iç katla yeniden ayarlanan karşılaştırıcıya `v2-nested` adı verilir. [V2 raporu ve yeniden çalıştırma](ames-v2/README.md) · [Arşivlenmiş V2 dalı](https://github.com/alperdigital/ML/tree/7473f585685b15cf886daa32041f8f293e887d1e)
+- **V2 · Mühendislik.** Ridge, XGBoost, LightGBM ve CatBoost için aile başına 20 Optuna denemesi yaptık. Her doğrulama bölümünün doldurma ve kodlama işlemleri kendi eğitim evlerinde öğrenildi. Türetilmiş özellikleri açık ve kapalı denedik. Portföy ve `--version v2` beş katlı seçimi kullanır. V3 araştırmasında üç iç katla yeniden ayarlanan karşılaştırıcıya `v2-nested` adı verilir. [V2 raporu ve yeniden çalıştırma](ames-v2/README.md) · [Arşivlenmiş V2 dalı](https://github.com/duayenalper/ames-housing-price-prediction/tree/7473f585685b15cf886daa32041f8f293e887d1e)
 - **V3 · Araştırma.** 1.168 geliştirme evinin her biri iki defa eğitim dışında tahmin edildi. 2.336 tahminde RMSLE, iç içe sınanan V2 için **{outer_v2}**, V3 için **{outer_v3}** oldu. On dış bölüm, 2010 sınaması ve son seçim için toplam 960 iç Optuna denemesi yapıldı. Yapısal eksiklik, cephe bilgisi, gösterge sütunları ve karışımlar aynı bölmelerde sınandı. {foundation_tr} Karışım ağırlıkları her iç doğrulama katının bir yarısında öğrenilip diğerinde ölçüldü. {gate_text} [Protokol](ames-v3/protocol.md) · [Ayrıntılı V3 sonuçları](ames-v3/README.md)
 
 ## Sitedeki fiyatı yeniden üretmek
@@ -35,7 +35,7 @@ python ames-v3/predict.py --version v2 --holdout-id 899
 python ames-v3/predict.py --version v2-nested --holdout-id 899
 ~~~
 
-899 numaralı evin gerçek satış fiyatı **{house_actual}**. Sitedeki beş katlı V2 **{house_v2}**, iç içe deneydeki V2 **{nested_house_v2} $** tahmin eder. TabPFN içeren V3 için `--holdout-id` aynı 292 evlik tahmin grubunu kullanır. Tek bir yeni ev için `--input ev.csv` çalıştırılır. Tekli ve toplu TabPFN hesaplarında küçük sayısal yuvarlama farkları görülebilir. [Evleri etkileşimli karşılaştır](https://alperdigital.github.io/ML/#ev-sec)
+899 numaralı evin gerçek satış fiyatı **{house_actual}**. Sitedeki beş katlı V2 **{house_v2}**, iç içe deneydeki V2 **{nested_house_v2} $** tahmin eder. TabPFN içeren V3 için `--holdout-id` aynı 292 evlik tahmin grubunu kullanır. Tek bir yeni ev için `--input ev.csv` çalıştırılır. Tekli ve toplu TabPFN hesaplarında küçük sayısal yuvarlama farkları görülebilir. [Evleri etkileşimli karşılaştır](https://duayenalper.github.io/ames-housing-price-prediction/#ev-sec)
 
 Tam yeniden üretim sırası V2 araması, V1/V2 karşılaştırması, V3 deneyi, ortak tablo ve site rakamlarının oluşturulmasıdır. Aşağıdaki komutlar yeniden eğitme tamamlandıktan sonra yayımlanan dosyaları kontrol eder. [Ortam ve eğitim komutları](ames-v3/README.md#reproduce-from-the-repository-root)
 
@@ -48,4 +48,4 @@ python -m unittest discover -s ames-v3
 
 ## İlk sürümün arşivi
 
-İlk README’deki 0,9378 değeri R²’dir. Doğru fiyatlanan evlerin yüzdesi olarak yorumlanamaz. Kökteki eski proje özetleri ve defterler ile `proje-main/` ve `proje-deriniz/` klasörleri V1 geliştirme geçmişini saklar. Bu belgelerdeki örneklemler ve metrik uygulamaları farklıdır. [Özgün V1](https://github.com/alperdigital/ML/tree/a1cf99b304c604125019a10b587613a5d3b1ee5c) · [Bu düzeltmeden önceki karşılaştırma](https://github.com/alperdigital/ML/blob/ad18630fc5a074538049aa80a4d19203d7d0d211/README.md)
+İlk README’deki 0,9378 değeri R²’dir. Doğru fiyatlanan evlerin yüzdesi olarak yorumlanamaz. Kökteki eski proje özetleri ve defterler ile `proje-main/` ve `proje-deriniz/` klasörleri V1 geliştirme geçmişini saklar. Bu belgelerdeki örneklemler ve metrik uygulamaları farklıdır. [Özgün V1](https://github.com/duayenalper/ames-housing-price-prediction/tree/a1cf99b304c604125019a10b587613a5d3b1ee5c) · [Bu düzeltmeden önceki karşılaştırma](https://github.com/duayenalper/ames-housing-price-prediction/blob/ad18630fc5a074538049aa80a4d19203d7d0d211/README.md)

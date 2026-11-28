@@ -2,107 +2,78 @@
   "model": "TabPFNv2 regression",
   "checkpoint": "tabpfn-v2-regressor.ckpt",
   "model_url": "https://huggingface.co/Prior-Labs/TabPFN-v2-reg/tree/02a44705ff7790b50cded404bc59adb94da456a1",
-  "checkpoint_sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
-  "checkpoint_bytes": 44390977,
-  "weight_source": "Prior Labs",
-  "pretraining": "Synthetic tabular regression tasks as described by Hollmann et al., Nature 2025.",
+  "license": "priorlabs-1-1",
   "paper": "https://doi.org/10.1038/s41586-024-08328-6",
-  "license": "priorlabs-1-1 (see pinned model card and license)",
+  "input_schema": "ames-v2-literal-none",
+  "dataset_sha256": "1e18addf81e5e4d347cc17ee6075bbe4a42b7fa26b9e5b063e8f692a5f929d41",
+  "checkpoint_sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+  "worker_sha256": "c38095355210eb45920eb8e78a7d33f0e7ba35c025c8220091cd192785ebcb9b",
   "runtime": {
-    "python": "3.12.14",
-    "torch": "2.15.0",
-    "tabpfn": "10.2.0",
     "numpy": "2.5.5",
     "pandas": "3.1.1",
     "scikit-learn": "1.9.1",
-    "platform": "macOS 15.6.1 arm64",
-    "host_memory_gib": 8,
-    "logical_cpus": 8,
+    "scipy": "1.18.1",
+    "skrub": "0.10.1",
+    "tabpfn": "10.2.0",
+    "torch": "2.15.0",
+    "python": "3.12.14",
+    "architecture": "x86_64",
     "device": "cpu",
-    "estimators": "auto (8 in the parity probe)",
-    "random_state": 42
-  },
-  "compatibility_check": {
-    "candidate": "TabPFN-3.5",
-    "result": "Normal TabPFNRegressor fit in the isolated environment raised TabPFNHuggingFaceGatedRepoError requiring account sign-in and model terms acceptance. The published successor has no evaluation score here."
-  },
-  "timing_probes": {
-    "access_smoke": {
-      "training_rows": 500,
-      "query_rows": 32,
-      "estimators": 1,
-      "seconds_including_checkpoint_acquisition": 14.68
-    },
-    "cpu_thread_equivalence": {
-      "training_rows": 180,
-      "query_rows": 60,
-      "estimators": 8,
-      "one_thread_seconds": 44.66,
-      "four_thread_seconds": 28.73,
-      "maximum_absolute_difference_log_price": 0.0
-    },
-    "alt_device": {
-      "training_rows": 160,
-      "query_rows": 40,
-      "estimators": 1,
-      "cpu_float32_seconds": 4.17,
-      "mps_float32_seconds": 7.76,
-      "maximum_absolute_difference_log_price": 0.01581564463856111
-    }
+    "threads_per_job": 3
   },
   "measured_benchmark_jobs": {
     "batch_count": 48,
-    "total_inference_job_seconds": 9659.46,
+    "total_inference_job_seconds": 10028.27,
     "by_task": {
       "r0f0": {
-        "inner_oof_seconds": 943.1,
-        "evaluation_seconds": 247.1
-      },
-      "final": {
-        "inner_oof_seconds": 691.46,
-        "evaluation_seconds": 206.48
+        "inner_oof_seconds": 527.36,
+        "evaluation_seconds": 232.33
       },
       "r0f1": {
-        "inner_oof_seconds": 532.62,
-        "evaluation_seconds": 214.79
+        "inner_oof_seconds": 508.57,
+        "evaluation_seconds": 236.43
       },
       "r0f2": {
-        "inner_oof_seconds": 476.96,
-        "evaluation_seconds": 222.58
+        "inner_oof_seconds": 546.89,
+        "evaluation_seconds": 231.62
       },
       "r0f3": {
-        "inner_oof_seconds": 537.28,
-        "evaluation_seconds": 233.82
+        "inner_oof_seconds": 528.21,
+        "evaluation_seconds": 236.53
       },
       "r0f4": {
-        "inner_oof_seconds": 507.97,
-        "evaluation_seconds": 261.02
+        "inner_oof_seconds": 594.74,
+        "evaluation_seconds": 244.88
       },
       "r1f0": {
-        "inner_oof_seconds": 557.22,
-        "evaluation_seconds": 239.09
+        "inner_oof_seconds": 541.76,
+        "evaluation_seconds": 424.01
       },
       "r1f1": {
-        "inner_oof_seconds": 505.17,
-        "evaluation_seconds": 243.19
+        "inner_oof_seconds": 796.82,
+        "evaluation_seconds": 241.82
       },
       "r1f2": {
-        "inner_oof_seconds": 466.59,
-        "evaluation_seconds": 228.87
+        "inner_oof_seconds": 459.67,
+        "evaluation_seconds": 230.72
       },
       "r1f3": {
-        "inner_oof_seconds": 511.61,
-        "evaluation_seconds": 228.94
+        "inner_oof_seconds": 653.06,
+        "evaluation_seconds": 218.2
       },
       "r1f4": {
-        "inner_oof_seconds": 485.68,
-        "evaluation_seconds": 248.72
+        "inner_oof_seconds": 591.17,
+        "evaluation_seconds": 218.5
       },
       "temporal": {
-        "inner_oof_seconds": 595.7,
-        "evaluation_seconds": 273.5
+        "inner_oof_seconds": 561.31,
+        "evaluation_seconds": 223.3
+      },
+      "final": {
+        "inner_oof_seconds": 676.25,
+        "evaluation_seconds": 304.11
       }
     },
-    "definition": "Sum of elapsed inference job durations, which overlap in wall time with two slots. First task uses observed full inner OOF and outer query durations. Other times include worker startup and model inference, excluding time waiting for the inference lock. Excludes installation, compatibility probes and redundant stopped work."
+    "definition": "Sum of elapsed inference jobs, including worker startup. Concurrent jobs overlap. Excludes lock wait, installation and separate single-house queries."
   }
 }
