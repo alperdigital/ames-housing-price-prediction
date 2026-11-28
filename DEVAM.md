@@ -60,6 +60,18 @@ curl --fail --location --output "$TABPFN_MODEL_CACHE_DIR/tabpfn-v2-regressor.ckp
 .venv-ames/bin/python ames-v3/checkpoint/finish_receipts.py --work .ames-v3-work --out .ames-v3-work/out
 ```
 
+28 Kasım 2026 Linux x86_64 koşusunda 960 Optuna denemesinin tamamı tekrar üretildi. Bu ortam için [ayrı veri checkpoint'i](ames-v3/checkpoint/linux/manifest.json) tutuluyor. Özgün Mac kaydı korunmuştur. Yeni ortamda kayıt eşleşirse aşağıdaki komutla hesaplamayı tekrar etmeden geri yükleyebilirsiniz:
+
+```sh
+.venv-ames/bin/python ames-v3/checkpoint/restore.py --work .ames-v3-work --checkpoint ames-v3/checkpoint/linux
+```
+
+Güncel yerel önbellekten yeni bir taşınabilir snapshot oluşturmak için (worker ortam değişkenleri tanımlı olmalı):
+
+```sh
+.venv-ames/bin/python ames-v3/checkpoint/save.py --work .ames-v3-work --destination .ames-v3-work/checkpoint-linux
+```
+
 Yeni mimari veya Python sürümü, önceki içerik-adresli önbellek anahtarlarını değiştirebilir; özgün kayıtları silmeyin veya başka ortama ait anahtarlara zorla taşımayın. Receipt kontrolü, gerçekten kullanılan worker ortamından anahtarı yeniden hesaplar. İş sayısını makinenin kaynaklarına göre ayarlayın.
 
 ## Yayımdan önce

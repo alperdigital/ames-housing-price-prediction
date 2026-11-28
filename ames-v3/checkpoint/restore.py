@@ -29,9 +29,9 @@ def valid_digest(value):
     return bool(re.fullmatch(r"[0-9a-f]{64}", value))
 
 
-def restore(work):
-    manifest = json.loads((HERE / "manifest.json").read_text())
-    blob = (HERE / "progress.json.gz").read_bytes()
+def restore(work, checkpoint=HERE):
+    manifest = json.loads((checkpoint / "manifest.json").read_text())
+    blob = (checkpoint / "progress.json.gz").read_bytes()
     for content, expected in ((blob, manifest["payload_sha256"]),
                               ((ROOT / "data/train.csv").read_bytes(), manifest["source_csv_sha256"])):
         if hashlib.sha256(content).hexdigest() != expected:
@@ -65,4 +65,6 @@ def restore(work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
-    restore(parser.parse_args().work)
+    parser.add_argument("--checkpoint", type=Path, default=HERE)
+    args = parser.parse_args()
+    restore(args.work, args.checkpoint)

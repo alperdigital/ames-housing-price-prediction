@@ -37,3 +37,5 @@ Başlangıç: `main` 08fe379, `v2` 7473f58, `v3` c607ab3. Çalışma dalı `resu
 4. Yeni sonuçların kaynaklarını, çalışma ortamını ve seçme kuralını dokümante et; yerel commit ve uzak dal durumunu ayrı doğrula.
 
 GitHub issue ve PR sorguları boş döndü; devam kaydı ve commit geçmişi işin kaynağı olarak kullanıldı.
+
+Linux koşusunda 12/12 arama (960/960 deneme) tamamlandı. `checkpoint/linux/` ayrı veri-only snapshot; geri yükleme denemesi 12 arama, 28 aday ve 1 foundation grubunu doğruladı. 32 V3 çekirdek testi geçti; 5 yayın testi yeni deney çıktıları bekliyor. Eski yayımlanan portföyün 292 satırı iki görünümde tarayıcıda doğrulandı.
