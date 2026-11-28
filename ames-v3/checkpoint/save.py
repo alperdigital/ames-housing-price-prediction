@@ -18,7 +18,7 @@ ROOT = V3.parent
 sys.path.insert(0, str(V3))
 from base_stage import search_file
 from design import DATA_SHA, inner_splits, load_data, partitions
-from finish_receipts import batch_key
+from checkpoint.finish_receipts import batch_key
 from models_v3 import candidates
 from recipe_cache import fit_fingerprint
 from src.ames_data import INPUT_SCHEMA
