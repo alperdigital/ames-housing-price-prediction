@@ -20,7 +20,7 @@ Başlangıç: `main` 08fe379, `v2` 7473f58, `v3` c607ab3. Çalışma dalı `resu
 | Çıkarım | `predict.py` tarihsel kohort ile bağımsız CSV tekil tahmini ayırıyor; TabPFN sorgu kohortuna bağlı ufak farklar gösterebilir. Son kayıtlar gerçek yeni çalışma ortamında ölçülecek. |
 | Tekrar üretilebilirlik | `design.py` CSV SHA-256 ve sabit tohumlar, `recipe_cache.py` veri/kat/kod/ortam parmak izi kullanıyor. İki bağımlılık ortamı kuruldu ve ağırlık SHA-256 doğrulandı. |
 | Notebook | Arşiv notebook'ları kanonik V3 eğitim hattı değildir. `run.py` ve `protocol.md` esas alınır. |
-| CI/CD | GitHub Pages kaynakları mevcut ancak `.github/workflows` altında otomatik test hattı yok. Yayın testleri yeni doğrulanmış sonuçlardan önce geçmemelidir. |
+| CI/CD | GitHub Pages kaynakları başlangıçta mevcuttu, otomatik test hattı yoktu. `ames-v3.yml` ile V1 temel, V2/V3 testleri ve portföy tutarlılık kontrolü eklendi. GitHub Actions üzerinde henüz çalışmadı; yayın testleri yeni doğrulanmış sonuçlardan önce geçmemelidir. |
 
 ## Başlangıç testleri
 
@@ -35,3 +35,5 @@ Başlangıç: `main` 08fe379, `v2` 7473f58, `v3` c607ab3. Çalışma dalı `resu
 2. Receipt/tekil sorgu doğrulamasını tamamla, eski sonuçların üstüne yalnızca doğrulanmış çıktıları al.
 3. Ortak üç sürüm karşılaştırmasını ve portföyü üret; tüm yayın sözleşmesi testlerini çalıştır.
 4. Yeni sonuçların kaynaklarını, çalışma ortamını ve seçme kuralını dokümante et; yerel commit ve uzak dal durumunu ayrı doğrula.
+
+GitHub issue ve PR sorguları boş döndü; devam kaydı ve commit geçmişi işin kaynağı olarak kullanıldı.

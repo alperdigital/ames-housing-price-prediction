@@ -36,6 +36,32 @@ python3 -c 'import sys; sys.path.insert(0,"ames-v3"); from run import foundation
 python3 ames-v3/run.py --data data/train.csv --work "$W" --out "$W/out" --jobs 2
 ```
 
+
+### Linux ortamında devam etme
+
+Python 3.12 ile ana ve TabPFN bağımlılıklarını ayrı kurun. Eski makineye bağlı mutlak yolları kopyalamayın. Örneğin depo kökünde:
+
+```sh
+python3.12 -m venv .venv-ames
+python3.12 -m venv .venv-pfn
+.venv-ames/bin/python -m pip install -r ames-v3/requirements.txt
+.venv-pfn/bin/python -m pip install -r ames-v3/requirements-tabpfn.txt
+export AMES_TABPFN_PYTHON="$PWD/.venv-pfn/bin/python"
+export TABPFN_MODEL_CACHE_DIR="$PWD/.ames-v3-work/weights"
+export AMES_TABPFN_PRED_CACHE="$PWD/.ames-v3-work/foundation-cache"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 AMES_TABPFN_THREADS=3
+export MPLCONFIGDIR="$PWD/.ames-v3-work/mpl"
+mkdir -p "$TABPFN_MODEL_CACHE_DIR"
+curl --fail --location --output "$TABPFN_MODEL_CACHE_DIR/tabpfn-v2-regressor.ckpt" \
+  https://huggingface.co/Prior-Labs/TabPFN-v2-reg/resolve/02a44705ff7790b50cded404bc59adb94da456a1/tabpfn-v2-regressor.ckpt
+.venv-ames/bin/python ames-v3/checkpoint/restore.py --work .ames-v3-work
+.venv-ames/bin/python -c 'import sys; sys.path.insert(0,"ames-v3"); from run import foundation_availability; r=foundation_availability(); print(r); assert r["available"]'
+.venv-ames/bin/python ames-v3/run.py --data data/train.csv --work .ames-v3-work --out .ames-v3-work/out --jobs 4
+.venv-ames/bin/python ames-v3/checkpoint/finish_receipts.py --work .ames-v3-work --out .ames-v3-work/out
+```
+
+Yeni mimari veya Python sürümü, önceki içerik-adresli önbellek anahtarlarını değiştirebilir; özgün kayıtları silmeyin veya başka ortama ait anahtarlara zorla taşımayın. Receipt kontrolü, gerçekten kullanılan worker ortamından anahtarı yeniden hesaplar. İş sayısını makinenin kaynaklarına göre ayarlayın.
+
 ## Yayımdan önce
 
 1. 12 bölümde 960 Optuna denemesi ve TabPFN adayının bulunduğunu, 48 grubun tamamlandığını doğrulayın. Ayrı bir çıktı dizini kullanın. Tam koşudan sonra `python3 ames-v3/checkpoint/finish_receipts.py --work "$W" --out "$W/out"` komutu bu dosyaları kontrol eder, süre ve tek-ev kayıtlarını oluşturur. Nihai reçeteyi, 2.336 dış tahmini, ileri tarihli 136 satışı ve 292 saklı satışı kontrol edin. 899 numaralı ev için tarihsel komutu toplu sonuçla karşılaştırın. Ayrı bir giriş CSV’sinin tek satır tahminini ve etiketsiz 1461 örneğini de kaydedin.
