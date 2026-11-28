@@ -1,0 +1,37 @@
+# V3 devir teknik kaydı — 28 Kasım 2026
+
+Başlangıç: `main` 08fe379, `v2` 7473f58, `v3` c607ab3. Çalışma dalı `resume/v3-p3`. `DEVAM.md` ve `protocol.md` gerçek kapsamı belirler; ayrı bir P0–P3 öncelik listesi bulunmadı. P3 burada üçüncü deney sürümüdür, sıfırdan bir proje değildir.
+
+## Durum ve kapsam
+
+- V1: XGBoost/LightGBM ve arşivde KAN; eski notebook metrikleri bağımsız yeniden üretim değildir. Modüler karşılaştırma V1'in güncel ölçüm kaynağıdır.
+- V2: Beş katlı seçim, 20 deneme/model, dummy/Ridge/ağaç adayları, ortak 292 evlik değerlendirme tamamlanmış. Kaydedilmiş V1 ve V2 holdout metrikleri yeni ortamda dondurulmuş konfigürasyonların yeniden eğitimiyle aynı çıktı.
+- V3: İki tekrar × beş dış kat, üç iç kat, temporal ve son değerlendirme için 12 seçim. Önceki checkpoint 640/960 deneme, 15/48 foundation tahmin grubu ve yedi sabit aday kaydı içeriyor. Son değerlendirme ve yayın bekliyor.
+- Özgün checkpoint korunuyor. Yeni Linux x86_64/Python 3.12.14 ortamında eski Mac/Python 3.9 parmak izleri eşleşmedi; kayıtlar yeni anahtar altında tekrar üretilecek. Parmak izi kontrolleri kaldırılmadı.
+
+## Teknik inceleme
+
+| Alan | Durum / karar |
+|---|---|
+| Veri ve özellikler | `src/ames_data.py` literal `None` kategorisini `NA` ve boş hücrelerden ayırıyor; ID ayrım/doğrulama için kalıyor, model girdisinden çıkıyor. V2 sayısal medyan, ölçek ve kategorik dönüşümleri eğitim katında öğreniyor. V3 yapısal eksiklik, komşuluk medyanı ve eksiklik göstergesi ablasyonlarını karşılaştırıyor. |
+| Leakage | İç/dış indeksler `design.py` üzerinden sabit. Hiperparametre seçimi iç katlarda. Karışım ağırlıkları iç OOF üzerinde çapraz öğreniliyor. Tarihsel 292 ev daha önce görülmüş; bağımsız prospektif test değildir. 2010 bölümü strestestidir; satış zamanı bilinen öznitelikler gelecekte kullanılabilirlik açısından ayrı risk. |
+| Modeller | V1 XGBoost/LightGBM karşılaştırması korunuyor. V2 dört ayarlanan aile, dummy; V3 sabit CatBoost/Ridge, TabPFNv2 ve karışımlar. KAN eski V1 araştırma alternatifi, P3 protokolünün adayı değil; güncel ortamda KAN çalıştırılmadı. |
+| Metrikler | `src/ames_metrics.py` eşlenmiş fiyat vektörlerini kontrol ediyor, dolar fiyatlarına bir kez `log1p` uyguluyor. RMSLE, MAE ve R² ayrı raporlanıyor; R² doğruluk yüzdesi değildir. |
+| Çıkarım | `predict.py` tarihsel kohort ile bağımsız CSV tekil tahmini ayırıyor; TabPFN sorgu kohortuna bağlı ufak farklar gösterebilir. Son kayıtlar gerçek yeni çalışma ortamında ölçülecek. |
+| Tekrar üretilebilirlik | `design.py` CSV SHA-256 ve sabit tohumlar, `recipe_cache.py` veri/kat/kod/ortam parmak izi kullanıyor. İki bağımlılık ortamı kuruldu ve ağırlık SHA-256 doğrulandı. |
+| Notebook | Arşiv notebook'ları kanonik V3 eğitim hattı değildir. `run.py` ve `protocol.md` esas alınır. |
+| CI/CD | GitHub Pages kaynakları mevcut ancak `.github/workflows` altında otomatik test hattı yok. Yayın testleri yeni doğrulanmış sonuçlardan önce geçmemelidir. |
+
+## Başlangıç testleri
+
+- V1 temel fonksiyonlar: 4/4 başarılı; import testi yalnızca KAN/Torch eksikliği nedeniyle başarısız (ayrı TabPFN ortamı mevcut; KAN ile karıştırılmadı).
+- V2: 11/11 başarılı.
+- V3: 36 test, 293 alt test başarısızlığı ve 3 hata. Başarısızlıklar eski portföy fiyatları, metrikler ve eksik `input_schema` kayıtlarına bağlı. Yeni yayın verileri üretilince tekrar çalıştırılacak; testler gevşetilmedi.
+- Yeni receipt cache regresyon testi başarılı. Doğrulama artık önceki makinenin sabit cache anahtarlarına bağımlı değil; eski tekil sorgu fiyatları yeni sonuç gibi kullanılmıyor.
+
+## Sıradaki adımlar
+
+1. Tam protokol çalışmasını tamamla; yeni 12 × 80 denemeyi ve 48 foundation grubunu doğrula.
+2. Receipt/tekil sorgu doğrulamasını tamamla, eski sonuçların üstüne yalnızca doğrulanmış çıktıları al.
+3. Ortak üç sürüm karşılaştırmasını ve portföyü üret; tüm yayın sözleşmesi testlerini çalıştır.
+4. Yeni sonuçların kaynaklarını, çalışma ortamını ve seçme kuralını dokümante et; yerel commit ve uzak dal durumunu ayrı doğrula.

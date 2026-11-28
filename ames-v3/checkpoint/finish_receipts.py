@@ -22,7 +22,7 @@ from models_v3 import blend_predict
 from predict import prepare_row, recommended_version
 from report import _comparison
 from src.ames_data import INPUT_SCHEMA, read_ames_csv
-from tabpfn_bridge import CHECKPOINT_SHA256
+from tabpfn_bridge import CHECKPOINT_SHA256, FoundationRegressor, runtime_signature
 
 
 def read(path):
@@ -32,6 +32,23 @@ def read(path):
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def batch_key(training, evaluation, runtime):
+    """Rebuild the batch cache identity for the runtime that produced the run."""
+    X = training.drop(columns=["Id", "SalePrice"])
+    X_eval = evaluation.loc[:, X.columns]
+    digest = hashlib.sha256((V3 / "tabpfn_worker.py").read_bytes() +
+                            CHECKPOINT_SHA256.encode() + runtime.encode())
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp)
+        X.to_csv(path / "training.csv", index=False)
+        X_eval.to_csv(path / "evaluation.csv", index=False)
+        np.save(path / "target.npy", training.SalePrice.to_numpy(dtype=float), allow_pickle=False)
+        (path / "categories.txt").write_text("\n".join(X.select_dtypes(exclude=np.number).columns) + "\n")
+        for name in ("training.csv", "evaluation.csv", "target.npy", "categories.txt"):
+            digest.update((path / name).read_bytes())
+    return digest.hexdigest()
 
 
 def verify_run(work, out, manifest, data, summary, frozen):
@@ -55,6 +72,7 @@ def verify_run(work, out, manifest, data, summary, frozen):
     check(summary["promote_v3"] == (primary["rmsle_gain_pct"] >= 2 and primary["mae_change_pct"] < 1),
           "Recommendation differs from registered promotion rule")
     cache = work / "foundation-cache" / f"threads-{manifest['threads_per_tabpfn_job']}"
+    runtime = json.dumps(summary["foundation"]["runtime"], sort_keys=True)
     seconds = {}
     for name, (train, evaluation, repeat, fold) in tasks.items():
         audit = audits[name]
@@ -73,7 +91,11 @@ def verify_run(work, out, manifest, data, summary, frozen):
         sizes = [(len(t), len(v)) for t, v in inner_splits(data.iloc[train])] + [(len(train), len(evaluation))]
         check([(t, v) for _, t, v in plan[name]] == sizes, f"Wrong batch plan for {name}")
         seconds[name] = []
-        for index, (key, train_rows, eval_rows) in enumerate(plan[name]):
+        training = data.iloc[train]
+        batches = [(training.iloc[t], training.iloc[v]) for t, v in inner_splits(training)]
+        batches.append((training, data.iloc[evaluation]))
+        for index, ((_, train_rows, eval_rows), (context, query)) in enumerate(zip(plan[name], batches)):
+            key = batch_key(context, query, runtime)
             profile = read(cache / (key + ".json"))
             pred = np.load(cache / (key + ".npy"), allow_pickle=False)
             check((profile["train_rows"], profile["eval_rows"], profile["threads"]) ==
@@ -120,11 +142,29 @@ def finish(work, out):
 
     held = pd.read_csv(out / "final.csv").set_index("Id")
     batch = float(held.at[899, "v3"])
-    checks = [{"id": r["Id"], "partition": "outer repeat 0, fold 0; inner fold 0", "model": "tabpfn_v2",
-               "training_houses": r["train_rows"], "cohort_query_houses": r["batch_rows"],
-               "cohort_price_usd": r["batch_usd"], "single_price_usd": r["one_row_usd"],
-               "single_minus_cohort_usd": round(r["one_row_usd"] - r["batch_usd"], 2),
-               "unrounded_single_minus_cohort_usd": r["delta_usd"]} for r in manifest["development_query_checks"]]
+    # Reproduce the development single-query checks on this run's actual runtime.
+    check(json.loads(runtime_signature()) == summary["foundation"]["runtime"],
+          "Receipt worker runtime differs from evaluated runtime")
+    train_idx, _, _, _ = partitions(data)["r0f0"]
+    training = data.iloc[train_idx]
+    t, v = inner_splits(training)[0]
+    context, cohort = training.iloc[t], training.iloc[v]
+    key = batch_key(context, cohort, runtime_signature())
+    cached = np.load(work / "foundation-cache" / f"threads-{threads}" / (key + ".npy"), allow_pickle=False)
+    model = FoundationRegressor(context, context.SalePrice)
+    checks = []
+    for original in manifest["development_query_checks"]:
+        house = original["Id"]
+        positions = np.flatnonzero(cohort.Id.to_numpy() == house)
+        check(len(positions) == 1, "Development query house is outside the registered cohort")
+        pos = positions[0]
+        batch_price = float(cached[pos])
+        single_price = float(model.predict(cohort.iloc[[pos]])[0])
+        checks.append({"id": house, "partition": "outer repeat 0, fold 0; inner fold 0",
+                       "model": "tabpfn_v2", "training_houses": len(context), "cohort_query_houses": len(cohort),
+                       "cohort_price_usd": round(batch_price, 2), "single_price_usd": round(single_price, 2),
+                       "single_minus_cohort_usd": round(round(single_price, 2) - round(batch_price, 2), 2),
+                       "unrounded_single_minus_cohort_usd": single_price - batch_price})
     with tempfile.TemporaryDirectory(dir=out) as directory:
         tmp = Path(directory)
         single = tmp / "house-899.csv"
